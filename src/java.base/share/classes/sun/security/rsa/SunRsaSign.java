@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2003, 2024, Oracle and/or its affiliates. All rights reserved.
+ * Copyright (c) 2003, 2026, Oracle and/or its affiliates. All rights reserved.
  * DO NOT ALTER OR REMOVE COPYRIGHT NOTICES OR THIS FILE HEADER.
  *
  * This code is free software; you can redistribute it and/or modify it
@@ -29,6 +29,7 @@ import java.util.*;
 
 import java.security.*;
 
+import sun.security.jca.ConstrainableProvider;
 import static sun.security.util.SecurityConstants.PROVIDER_VER;
 
 /**
@@ -38,7 +39,7 @@ import static sun.security.util.SecurityConstants.PROVIDER_VER;
  * @since   1.5
  * @author  Andreas Sterbenz
  */
-public final class SunRsaSign extends Provider {
+public final class SunRsaSign extends ConstrainableProvider {
 
     @java.io.Serial
     private static final long serialVersionUID = 866040293550393045L;

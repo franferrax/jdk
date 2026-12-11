@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 1999, 2024, Oracle and/or its affiliates. All rights reserved.
+ * Copyright (c) 1999, 2026, Oracle and/or its affiliates. All rights reserved.
  * DO NOT ALTER OR REMOVE COPYRIGHT NOTICES OR THIS FILE HEADER.
  *
  * This code is free software; you can redistribute it and/or modify it
@@ -27,12 +27,13 @@ package sun.security.ssl;
 
 import java.security.Provider;
 import java.util.*;
+import sun.security.jca.ConstrainableProvider;
 import static sun.security.util.SecurityConstants.PROVIDER_VER;
 
 /**
  * The JSSE provider.
  */
-public class SunJSSE extends java.security.Provider {
+public class SunJSSE extends ConstrainableProvider {
 
     @java.io.Serial
     private static final long serialVersionUID = 3231825739635378733L;

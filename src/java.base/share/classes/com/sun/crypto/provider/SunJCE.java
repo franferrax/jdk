@@ -31,6 +31,7 @@ import java.security.SecureRandom;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import sun.security.jca.ConstrainableProvider;
 import static sun.security.util.SecurityConstants.PROVIDER_VER;
 import static sun.security.util.SecurityProviderConstants.*;
 import sun.security.ssl.Hybrid;
@@ -87,7 +88,7 @@ import sun.security.ssl.Hybrid;
  * - HKDF-SHA256, HKDF-SHA384, and HKDF-SHA512
  */
 
-public final class SunJCE extends Provider {
+public final class SunJCE extends ConstrainableProvider {
 
     @java.io.Serial
     private static final long serialVersionUID = 6812507587804302833L;

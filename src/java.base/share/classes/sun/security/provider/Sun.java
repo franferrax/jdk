@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 1996, 2024, Oracle and/or its affiliates. All rights reserved.
+ * Copyright (c) 1996, 2026, Oracle and/or its affiliates. All rights reserved.
  * DO NOT ALTER OR REMOVE COPYRIGHT NOTICES OR THIS FILE HEADER.
  *
  * This code is free software; you can redistribute it and/or modify it
@@ -28,6 +28,7 @@ package sun.security.provider;
 import java.util.*;
 import java.security.*;
 
+import sun.security.jca.ConstrainableProvider;
 import static sun.security.util.SecurityConstants.PROVIDER_VER;
 
 
@@ -35,7 +36,7 @@ import static sun.security.util.SecurityConstants.PROVIDER_VER;
  * The SUN Security Provider.
  *
  */
-public final class Sun extends Provider {
+public final class Sun extends ConstrainableProvider {
 
     @java.io.Serial
     private static final long serialVersionUID = 6440182097568097204L;

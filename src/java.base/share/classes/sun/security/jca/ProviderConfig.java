@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2003, 2024, Oracle and/or its affiliates. All rights reserved.
+ * Copyright (c) 2003, 2026, Oracle and/or its affiliates. All rights reserved.
  * DO NOT ALTER OR REMOVE COPYRIGHT NOTICES OR THIS FILE HEADER.
  *
  * This code is free software; you can redistribute it and/or modify it
@@ -106,6 +106,11 @@ final class ProviderConfig {
         return !argument.isEmpty();
     }
 
+    // Get a configured Provider, configuring it when it has an argument
+    private Provider configure(Provider provider) {
+        return hasArgument() ? provider.configure(argument) : provider;
+    }
+
     // should we try to load this provider?
     private boolean shouldLoad() {
         return (tries < MAX_LOAD_TRIES);
@@ -167,13 +172,13 @@ final class ProviderConfig {
 
             p = switch (provName) {
                 case "SUN", "sun.security.provider.Sun" ->
-                    new sun.security.provider.Sun();
+                    configure(new sun.security.provider.Sun());
                 case "SunRsaSign", "sun.security.rsa.SunRsaSign" ->
-                    new sun.security.rsa.SunRsaSign();
+                    configure(new sun.security.rsa.SunRsaSign());
                 case "SunJCE", "com.sun.crypto.provider.SunJCE" ->
-                    new com.sun.crypto.provider.SunJCE();
-                case "SunJSSE" -> new sun.security.ssl.SunJSSE();
-                case "SunEC" -> new sun.security.ec.SunEC();
+                    configure(new com.sun.crypto.provider.SunJCE());
+                case "SunJSSE" -> configure(new sun.security.ssl.SunJSSE());
+                case "SunEC" -> configure(new sun.security.ec.SunEC());
                 case "Apple", "apple.security.AppleProvider" -> {
                     // Reflection is needed for compile time as the class
                     // is not available for non-macosx systems
@@ -233,9 +238,7 @@ final class ProviderConfig {
         try {
             Provider p = ProviderLoader.INSTANCE.load(provName);
             if (p != null) {
-                if (hasArgument()) {
-                    p = p.configure(argument);
-                }
+                p = configure(p);
                 if (debug != null) {
                     debug.println("Loaded provider " + p.getName());
                 }

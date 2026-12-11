@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2009, 2024, Oracle and/or its affiliates. All rights reserved.
+ * Copyright (c) 2009, 2026, Oracle and/or its affiliates. All rights reserved.
  * DO NOT ALTER OR REMOVE COPYRIGHT NOTICES OR THIS FILE HEADER.
  *
  * This code is free software; you can redistribute it and/or modify it
@@ -35,6 +35,7 @@ import java.util.List;
 import sun.security.ec.ed.EdDSAKeyFactory;
 import sun.security.ec.ed.EdDSAKeyPairGenerator;
 import sun.security.ec.ed.EdDSASignature;
+import sun.security.jca.ConstrainableProvider;
 import sun.security.util.CurveDB;
 import sun.security.util.NamedCurve;
 
@@ -44,7 +45,7 @@ import static sun.security.util.SecurityProviderConstants.*;
 /**
  * Provider class for the Elliptic Curve provider.
  */
-public final class SunEC extends Provider {
+public final class SunEC extends ConstrainableProvider {
 
     private static final long serialVersionUID = -2279741672933606418L;
 
